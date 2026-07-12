@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Listing</title>
+</head>
+
+<body>
+
+<h1>Edit Listing</h1>
+
+<form action="/listings/<%= listing._id %>?_method=PUT" method="POST">
+
+    <label>Listing Name:</label>
+    <input 
+        type="text" 
+        name="name" 
+        value="<%= listing.name %>" 
+        required
+    >
+
+    <br><br>
+
+    <label>Street Address:</label>
+    <input 
+        type="text" 
+        name="streetAddress" 
+        value="<%= listing.streetAddress %>" 
+        required
+    >
+
+    <br><br>
+
+    <label>City:</label>
+    <input 
+        type="text" 
+        name="city" 
+        value="<%= listing.city %>" 
+        required
+    >
+
+    <br><br>
+
+    <label>Price:</label>
+    <input 
+        type="number" 
+        name="price" 
+        value="<%= listing.price %>" 
+        required
+    >
+
+    <br><br>
+
+    <label>Size:</label>
+    <input 
+        type="number" 
+        name="size" 
+        value="<%= listing.size %>" 
+        required
+    >
+
+    <br><br>
+
+    <label>Category:</label>
+
+    <select name="category" required>
+
+        <% categories.forEach(category => { %>
+
+            <option 
+                value="<%= category._id %>"
+                <%= category._id.toString() === listing.category.toString() ? "selected" : "" %>
+            >
+                <%= category.name %>
+            </option>
+
+        <% }) %>
+
+    </select>
+
+    <br><br>
+
+    <button type="submit">
+        Update Listing
+    </button>
+
+</form>
+
+
+<br>
+
+<form action="/listings/<%= listing._id %>?_method=DELETE" method="POST">
+
+    <button type="submit">
+        Delete Listing
+    </button>
+
+</form>
+
+</body>
+</html>

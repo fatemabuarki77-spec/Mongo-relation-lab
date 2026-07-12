@@ -8,9 +8,11 @@ const morgan = require("morgan");
 const userController = require(`./controllers/user.controller`);
 const listingController = require(`./controllers/listing.controller`);
 const reviewController = require(`./controllers/review.controller`);
+const categoryController = require(`./controllers/category.controller`);
 
 async function conntectToDB() {
   //connection to the database
+
   try {
     await mongoose.connect(process.env.MONGODB_URI);
     console.log("Connected to Database");
@@ -28,9 +30,10 @@ app.use(methodOverride("_method"));
 app.use(morgan("dev"));
 
 // Routes go here
-app.use(`/`, userController);
-app.use(`/`, listingController);
-app.use(`/`, reviewController);
+app.use(`/user`, userController);
+app.use(`/listings`, listingController);
+app.use(`/review`, reviewController);
+app.use(`/categories`, categoryController);
 
 app.get("/", (req, res) => {
   res.render("homepage.ejs");

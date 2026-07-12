@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Categories</title>
+</head>
+<body>
+
+<h1>All Categories</h1>
+
+<ul>
+
+    <% if (categories.length === 0) { %>
+
+        <li>No categories found.</li>
+
+    <% } else { %>
+
+        <% categories.forEach(category => { %>
+
+            <li>
+                <%= category.name %>
+            </li>
+
+        <% }) %>
+
+    <% } %>
+
+</ul>
+
+<a href="/categories/new">
+    Add New Category
+</a>
+
+</body>
+</html>
